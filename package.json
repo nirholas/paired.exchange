@@ -6,7 +6,7 @@
 	"type": "module",
 	"license": "Apache-2.0",
 	"engines": {
-		"node": ">=20"
+		"node": "^22.20.0 || >=24.5.0"
 	},
 	"workspaces": [
 		"apps/web",

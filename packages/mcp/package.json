@@ -5,7 +5,7 @@
 	"type": "module",
 	"bin": { "paired-mcp": "bin/paired-mcp.js" },
 	"files": ["bin", "README.md"],
-	"engines": { "node": ">=18" },
+	"engines": { "node": "^22.20.0 || >=24.5.0" },
 	"keywords": ["mcp", "model-context-protocol", "claude", "token-launchpad", "robinhood-chain", "tokenized-stocks", "bonding-curve"],
 	"license": "Apache-2.0",
 	"repository": { "type": "git", "url": "git+https://github.com/nirholas/paired.exchange.git", "directory": "packages/mcp" },
