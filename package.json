@@ -3,6 +3,26 @@
 	"private": true,
 	"version": "0.1.0",
 	"description": "Launch coins paired with tokenized stocks. A permissionless launchpad on Robinhood Chain.",
+	"keywords": [
+		"robinhood-chain",
+		"token-launchpad",
+		"bonding-curve",
+		"tokenized-stocks",
+		"mcp-server",
+		"model-context-protocol",
+		"solidity",
+		"foundry",
+		"erc-20",
+		"viem"
+	],
+	"homepage": "https://github.com/nirholas/paired.exchange#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/nirholas/paired.exchange.git"
+	},
+	"bugs": {
+		"url": "https://github.com/nirholas/paired.exchange/issues"
+	},
 	"type": "module",
 	"license": "Apache-2.0",
 	"engines": {

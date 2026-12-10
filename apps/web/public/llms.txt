@@ -1,0 +1,22 @@
+# paired.exchange
+
+> paired.exchange is a permissionless token launchpad on Robinhood Chain (chain ID 4663). Each coin has a fixed 1B supply split across one to five constant-product bonding curves, each quoted in a tokenized stock instead of a stablecoin or gas token. Liquidity is locked, there is no admin surface on the token, and the creator earns 70% of every swap fee in the paired stock.
+
+## Pages
+
+- [Home](https://paired.exchange/)
+- [Explore coins](https://paired.exchange/explore)
+- [Launch a coin](https://paired.exchange/launch)
+- [Docs](https://paired.exchange/docs): pricing, fees, chain and bridging, contracts, API, risks
+
+## For AI assistants
+
+- Remote MCP server (streamable HTTP): https://paired.exchange/mcp
+- Tools: plan_launch, launch_status, list_markets, list_coins, get_coin, quote_trade, claimable_fees, fee_schedule
+- An assistant plans a launch and returns a link; the user signs with their own wallet. Nothing is deployed or spent until they do.
+
+## Source
+
+- [Repository](https://github.com/nirholas/paired.exchange): Apache-2.0, contracts are tested but not audited
+- [README](https://github.com/nirholas/paired.exchange/blob/HEAD/README.md)
+- [Contracts](https://github.com/nirholas/paired.exchange/tree/HEAD/contracts)

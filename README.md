@@ -5,8 +5,9 @@
 <!-- /three.ws:badges -->
 
 
-**Launch a coin paired with real stocks.** Permissionless, fixed supply, liquidity
-nobody can pull. On Robinhood Chain.
+paired.exchange is a permissionless token launchpad on Robinhood Chain (chain ID 4663) that launches fixed-supply coins quoted in tokenized stocks instead of a stablecoin or gas token, with locked liquidity, creator fees paid in the paired stock, and a remote MCP server that lets an AI assistant plan a launch for a person to sign.
+
+> **Hosted instance:** `https://paired.exchange` and the original Cloud Run URL both returned HTTP 404 when checked on 2026-12-10, so the hosted site and its `/mcp` endpoint are not serving right now. Everything below runs from this repository ([Run it](#run-it)); point MCP clients at your own deployment until the hosted one is back.
 
 Every coin here is quoted in a tokenized equity rather than a stablecoin or the
 chain's gas token. A coin paired with NVDA trades against NVDA: its price, its
@@ -204,6 +205,40 @@ are speculative and can go to zero. The pairing is launch liquidity, not backing
 a coin paired with AAPL is not a claim on AAPL, is not redeemable for it, and is
 not an index or a fund. You are responsible for what you launch and for anyone
 who buys it. Nothing here is financial advice.
+
+## FAQ
+
+### What does it mean for a coin to be paired with a stock?
+
+Each coin trades on a constant-product curve whose quote asset is a tokenized stock such as NVDA, not a stablecoin or ETH. Its price, depth and the swap fees it pays its creator are all denominated in that stock. A coin can have one to five markets (`MAX_MARKETS = 5` in `PairedLaunchpad.sol`), and the allocation weights must total 10,000 bps.
+
+### Is the coin backed by the stock?
+
+No. The pairing is launch liquidity, not backing. A coin paired with AAPL is not a claim on AAPL, is not redeemable for it, and is not an index or a fund. Coins are speculative and can go to zero.
+
+### How does the bonding curve work, and is there a graduation?
+
+Each pairing is its own constant-product curve with a virtual quote reserve, so a creator needs no stock balance to launch and pays only the flat launch fee. There is no graduation or migration: tokens are sold asymptotically and price rises without bound. Rounding favors the pool, so a round trip never returns more than it cost.
+
+### How much do creators earn, and how do they claim it?
+
+The creator receives 70% of every swap fee (`CREATOR_FEE_SHARE_BPS = 7_000`) and the treasury receives 30%. Fees accrue in the asset each pool quotes. `claimFees` collects every asset in one transaction, and the current fee recipient can call `setFeeRecipient` to point future fees at another address.
+
+### Can the creator or the owner rug the pool?
+
+Not through the contracts as written. The token has no mint, owner, pause, blacklist or upgrade path, and the fixed supply is 1,000,000,000 at construction. Liquidity is locked, so nobody can withdraw it, including the creator. The owner can change the launch fee, swap fee and quote registry, but the swap fee is capped at 5% (500 bps) in code. The contracts are tested (30 Foundry tests, including fuzzing) but not audited.
+
+### Can an AI assistant launch a coin?
+
+An assistant can plan one; a person signs it. The MCP server in `apps/api/src/mcp.js` exposes eight tools: `plan_launch`, `launch_status`, `list_markets`, `list_coins`, `get_coin`, `quote_trade`, `claimable_fees` and `fee_schedule`. `plan_launch` validates the coin and returns a `/launch?draft=<id>` link that opens the launch page pre-filled. The user connects their own wallet and signs, and no server-held key can spend. Add it with `claude mcp add --transport http paired <your-server>/mcp`, or run the stdio bridge with `npx -y paired-mcp`.
+
+### Which network does it run on, and how do I get gas?
+
+Robinhood Chain, an Arbitrum Orbit L2, chain ID 4663, with ETH for gas and `https://robinhoodchain.blockscout.com` as the explorer. Relay and Gas.zip both support chain 4663 and are the cheapest way to bridge gas from another L2.
+
+### How do I run it locally?
+
+Run `npm install` at the root, then `cd contracts && forge install foundry-rs/forge-std --no-git && forge test` for the contracts. For the apps, set `PAIRED_LAUNCHPAD` (API) and `VITE_LAUNCHPAD` (web) to a deployed launchpad address and run `npm run dev`. The web app is on port 3000 and proxies `/api` to the API on 8787. See [Run it](#run-it) and [docs/deploy.md](docs/deploy.md).
 
 ## License
 
