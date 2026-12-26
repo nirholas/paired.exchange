@@ -9,8 +9,8 @@
 		"test": "node --test test/*.test.js"
 	},
 	"dependencies": {
-		"@modelcontextprotocol/sdk": "^1.32.2",
-		"viem": "^2.58.13",
+		"@modelcontextprotocol/sdk": "^1.32.3",
+		"viem": "^2.58.15",
 		"zod": "^4.6.6"
 	}
 }
