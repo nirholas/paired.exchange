@@ -5,7 +5,7 @@
 # and the metadata URLs written on chain always point at the origin that serves
 # them.
 
-FROM node:25-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /src
 
 COPY package.json package-lock.json ./
@@ -21,7 +21,7 @@ ARG VITE_LAUNCHPAD=""
 ENV VITE_LAUNCHPAD=$VITE_LAUNCHPAD
 RUN npm run build --workspace @paired/web
 
-FROM node:25-alpine AS runtime
+FROM node:26-alpine AS runtime
 WORKDIR /app
 
 COPY package.json package-lock.json ./
